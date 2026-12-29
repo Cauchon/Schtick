@@ -145,17 +145,17 @@ character and a Claude character side by side.
 
 | `provider`  | Default model       | API key env var     | Get a key |
 |-------------|---------------------|---------------------|-----------|
-| `gemini`    | `gemini-3.8-flash` | `GEMINI_API_KEY`    | [aistudio.google.com](https://aistudio.google.com) |
+| `gemini`    | `gemini-helium`    | `GEMINI_API_KEY`    | [aistudio.google.com](https://aistudio.google.com) |
 | `anthropic` | `claude-haiku-5-5` | `ANTHROPIC_API_KEY` | [console.anthropic.com](https://console.anthropic.com) |
 | `deepseek`  | `deepseek-flash`   | `DEEPSEEK_API_KEY`  | [platform.deepseek.com](https://platform.deepseek.com) |
 | `openai`    | `gpt-6-luna`      | `OPENAI_API_KEY`    | [platform.openai.com](https://platform.openai.com) |
 
-Defaults reviewed November 7, 2026 for one short character post every few hours:
+Defaults for one short character post every few hours:
 
-- **Gemini:** keep the Flash tier for writing quality and use Google's stable
-  [3.8 replacement for 3.6](https://firebase.google.com/docs/ai-logic/models).
-  Flash-Lite is a cheaper candidate, but needs a character-voice comparison
-  before replacing Flash. Avoid the hot-swapped `-latest` alias.
+- **Gemini:** use the stable [Gemini Helium](https://aistudio.google.com/docs/models/gemini-helium)
+  model, available on the free API tier subject to quota. Its paid rates exceed
+  the [weekly review](docs/model-review.md) limits for automatic upgrades.
+  Set `model: gemini-3.8-flash` to keep the previous model for a character.
 - **Claude:** start with the current small model,
   [Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview).
   Sonnet 5.5 remains available as a per-character override if its humor and

@@ -119,7 +119,7 @@ def gemini(fake_genai):
 def test_gemini_declares_its_key_env_and_default_model():
     gemini_singleton = providers.get_provider("gemini")
     assert gemini_singleton.api_key_env == "GEMINI_API_KEY"
-    assert gemini_singleton.default_model == "gemini-3.8-flash"
+    assert gemini_singleton.default_model == "gemini-helium"
     assert providers.DEFAULT_PROVIDER == "gemini"
 
 
@@ -131,7 +131,7 @@ def test_gemini_configure_builds_a_per_instance_client_with_the_key(gemini, fake
 
 def test_gemini_generate_before_configure_raises(fake_genai):
     with pytest.raises(RuntimeError, match="before configure"):
-        GeminiProvider().generate("prompt", "gemini-3.8-flash", {})
+        GeminiProvider().generate("prompt", GeminiProvider.default_model, {})
 
 
 @pytest.mark.parametrize("empty_config", [{}, None])
@@ -141,10 +141,10 @@ def test_gemini_passes_no_config_kwarg_at_all_when_the_config_is_falsy(
     # Kramer's frontmatter deliberately omits `generation`; absent must mean NO
     # config kwarg, not an empty GenerateContentConfig — see CLAUDE.md.
     gemini.configure("k")
-    gemini.generate("say something", "gemini-3.8-flash", empty_config)
+    gemini.generate("say something", gemini.default_model, empty_config)
 
     assert fake_genai.last.create_kwargs == {
-        "model": "gemini-3.8-flash",
+        "model": gemini.default_model,
         "contents": "say something",
     }
     assert "config" not in fake_genai.last.create_kwargs
@@ -165,7 +165,7 @@ def test_gemini_returns_the_response_text(gemini, fake_genai):
     fake_genai.next_text = "I'll tell you what the problem is."
     gemini.configure("k")
 
-    assert gemini.generate("p", "gemini-3.8-flash", {}) == (
+    assert gemini.generate("p", gemini.default_model, {}) == (
         "I'll tell you what the problem is."
     )
 
@@ -218,7 +218,7 @@ def test_gemini_empty_or_none_text_raises(gemini, fake_genai, text):
     gemini.configure("k")
 
     with pytest.raises(RuntimeError, match="no text"):
-        gemini.generate("p", "gemini-3.8-flash", {})
+        gemini.generate("p", gemini.default_model, {})
 
 
 # --------------------------------------------------------------------------- #
