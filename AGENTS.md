@@ -80,9 +80,10 @@ the Compose health checks.
   `gemini-3.6-flash`/`gemini-3.7-flash` worked. The provider default is a
   pinned stable model; bump it deliberately — and not to the newest one
   reflexively: on 2026-08-22 a 5-call A/B got 5/5 on `gemini-3.6-flash` and
-  3/5 on the month-old `gemini-3.7-flash`. The November 2026 review advances
-  the default to Google's stable replacement `gemini-3.8-flash`; availability
-  and voice quality have not been re-tested live. Diagnose a silent bot with
+  3/5 on the month-old `gemini-3.7-flash`.
+  The December 2026 switch from `gemini-3.8-flash` to `gemini-helium` is a
+  manual choice. Availability and voice quality have not been re-tested live.
+  Diagnose a silent bot with
   `python -m schtick status` (OVERDUE) and the log's
   `No postable quote and no unused fallback left` line — with every fallback
   already in the dedup cache, a provider outage is silence, not repeats.

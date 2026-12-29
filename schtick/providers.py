@@ -39,9 +39,7 @@ class GeminiProvider:
     # experimental — and in August 2026 it resolved to something that returned
     # 503 for over a day while the stable models answered fine. Bump this on
     # purpose; characters can still pin their own with `model:`.
-    # Reviewed November 2026: 3.8 is the stable replacement for 3.6. Keep the
-    # Flash tier for voice quality; Flash-Lite is a candidate for a voice eval.
-    default_model = "gemini-3.8-flash"
+    default_model = "gemini-helium"
     signup_url = "aistudio.google.com"
 
     def __init__(self):
